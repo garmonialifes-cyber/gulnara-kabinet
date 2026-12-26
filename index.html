@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Кабинет Гульнары Хакимовой</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c6a14a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --forest:#14332a;--mind:#1f4a3d;--teal:#186e63;--body:#2aafa3;--gold:#c6a14a;--honey:#eac574;
+  --paper:#f8f6f0;--surface:#fffefb;--mint:#dff2ed;--ink:#16271f;--muted:#54695e;--edge:#dbe2d9;
+  --warn:#a8482f;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--body);outline-offset:2px;border-radius:8px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;color:var(--forest)}
+h1{font-size:44px;letter-spacing:-.01em}
+h2{font-size:30px}
+h3{font-size:22px}
+p{margin:0 0 .6em}
+.app{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+.side{background:var(--forest);color:var(--paper);padding:22px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:0 6px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--honey));color:var(--forest);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:28px;flex:none}
+.brand b{display:block;font-family:var(--serif);font-size:21px;line-height:1.05;font-weight:600}
+.brand small{color:#b9cdc4;font-size:12px}
+.role{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;gap:4px}
+.role button{border:0;background:transparent;color:#d6e4dd;padding:9px 6px;border-radius:11px;font-weight:600;font-size:14px}
+.role button[aria-pressed=true]{background:var(--paper);color:var(--forest)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#d6e4dd;text-decoration:none;font-weight:600;font-size:15px;position:relative}
+.nav a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav a:hover{background:rgba(255,255,255,.07)}
+.nav a[aria-current=page]{background:rgba(255,255,255,.12);color:#fff}
+.nav a[aria-current=page]::before{content:"";position:absolute;left:-16px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--gold)}
+.side-foot{margin-top:auto;font-size:12px;color:#a9c0b5;line-height:1.45;padding:0 6px}
+.side-foot b{color:var(--honey)}
+main{padding:34px 44px 70px;max-width:1240px;width:100%}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:10px}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin-top:10px}
+.head{margin-bottom:26px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:20px 22px}
+.card.dark{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.card.dark h3{color:var(--honey)}
+.card.mint{background:var(--mint);border-color:#c5e6de}
+.card h3{margin-bottom:8px}
+.muted{color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--mint);color:var(--teal);white-space:nowrap}
+.chip.gold{background:#f5ead0;color:#7d5f12}
+.chip.grey{background:#eceee9;color:var(--muted)}
+.chip.warn{background:#f6e1da;color:var(--warn)}
+.chip.dark{background:rgba(255,255,255,.14);color:var(--honey)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:700;background:var(--teal);color:#fff;text-decoration:none;min-height:44px}
+.btn:hover{background:var(--forest)}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.gold{background:var(--gold);color:var(--forest)}
+.btn.small{padding:7px 12px;min-height:36px;font-size:14px;border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:16px 18px}
+.kpi b{display:block;font-family:var(--serif);font-size:30px;line-height:1;color:var(--forest);margin-bottom:6px}
+.kpi span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--edge);border-radius:var(--r);background:var(--surface)}
+.tablewrap table{min-width:640px}
+.tablewrap tr:last-child td{border-bottom:0}
+/* board */
+.board-wrap{position:relative;height:calc(100vh - 150px);min-height:600px;border:1px solid var(--edge);border-radius:20px;overflow:hidden;background-color:#f1ede1;background-image:radial-gradient(#d3cdb9 1.2px,transparent 1.2px);background-size:24px 24px;touch-action:none;cursor:grab}
+.board-wrap.drag{cursor:grabbing}
+.world{position:absolute;left:0;top:0;width:1370px;height:820px;transform-origin:0 0}
+.edges{position:absolute;left:0;top:0;width:1370px;height:820px;overflow:visible;pointer-events:none}
+.elabel{position:absolute;transform:translate(-50%,-50%);background:#f1ede1;padding:2px 8px;border-radius:8px;font-size:13.5px;font-weight:700;color:var(--teal);white-space:nowrap;pointer-events:none}
+.node{position:absolute;border-radius:18px;padding:14px 16px;background:var(--surface);border:1.5px solid var(--edge);box-shadow:0 6px 18px rgba(20,51,42,.08);text-align:left;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.node:hover{box-shadow:0 10px 26px rgba(20,51,42,.16);border-color:var(--body)}
+.node.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,161,74,.4)}
+.node .nk{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.node .nt{font-family:var(--serif);font-size:28px;line-height:1.05;font-weight:600;color:var(--forest)}
+.node .np{font-weight:800;font-size:20px;color:var(--teal)}
+.node .nm{font-size:14.5px;color:var(--muted);line-height:1.35}
+.node.flag{background:var(--forest);border-color:var(--gold);border-width:2px}
+.node.flag .nk{color:var(--honey)}.node.flag .nt{color:#fff;font-size:34px}.node.flag .np{color:var(--honey);font-size:24px}.node.flag .nm{color:#c9dbd2}
+.node.entry{background:var(--mint);border-color:#bfe2d9}
+.node.ghost{background:transparent;border-style:dashed;border-color:#b4b9ad;box-shadow:none}
+.node.ghost .nt{color:var(--muted);font-size:23px}.node.ghost .np{color:var(--muted)}
+.node.band{background:linear-gradient(90deg,var(--mind),var(--teal));border:0;color:#fff;flex-direction:row;align-items:center;gap:16px;cursor:default}
+.node.band .nt{color:#fff;font-size:22px}.node.band .nm{color:#d4ebe5}
+.bc{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;z-index:3}
+.bc button{width:40px;height:40px;border-radius:12px;border:1px solid var(--edge);background:var(--surface);font-size:20px;font-weight:700;color:var(--forest)}
+.bc button.wide{width:auto;padding:0 12px;font-size:13px}
+.legend{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;gap:10px;flex-wrap:wrap;background:rgba(255,254,251,.92);border:1px solid var(--edge);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--edge)}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(400px,92%);background:var(--surface);border-left:1px solid var(--edge);z-index:4;padding:22px 22px 80px;overflow:auto;transform:translateX(102%);transition:transform .25s ease;box-shadow:-10px 0 30px rgba(20,51,42,.12);cursor:default}
+.drawer.open{transform:none}
+.drawer dl{margin:16px 0 0}
+.drawer dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:14px}
+.drawer dd{margin:3px 0 0}
+.x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:10px;border:1px solid var(--edge);background:var(--paper);font-size:20px}
+/* bis */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{background:var(--surface);border:1.5px solid var(--edge);border-radius:14px;padding:14px 10px;text-align:center;text-decoration:none;color:inherit;display:block}
+.day b{display:block;font-family:var(--serif);font-size:30px;line-height:1;color:var(--forest)}
+.day span{font-size:12px;color:var(--muted)}
+.day.done{background:var(--mint);border-color:#b9e0d6}
+.day.today{background:var(--forest);border-color:var(--gold)}.day.today b{color:var(--honey)}.day.today span{color:#c9dbd2}
+.day:hover{border-color:var(--body)}
+.block{background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:20px 22px;margin-bottom:14px}
+.block .bt{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.num-b{width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--honey);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.pl{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--edge)}
+.pl:first-of-type{border-top:0}
+.pl .pb{width:48px;height:48px;border-radius:50%;border:0;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.pl .pb:hover{background:var(--forest)}
+.pl .pb svg{width:18px;height:18px;fill:#fff}
+.pl .info{flex:1;min-width:0}
+.pl .info b{display:block;font-size:15px}
+.pl .info small{color:var(--muted)}
+.bar{height:6px;border-radius:6px;background:var(--edge);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--body);width:0;transition:width .4s}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.check{display:flex;align-items:center;gap:10px;border:1.5px solid var(--edge);border-radius:12px;padding:10px 12px;background:var(--paper);cursor:pointer;min-height:48px;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.check:has(input:checked){background:var(--mint);border-color:#9fd5c9}
+textarea,input[type=text],input[type=time],input[type=search]{width:100%;font:inherit;border:1.5px solid var(--edge);border-radius:12px;padding:11px 13px;background:var(--surface);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:6px 0 24px}
+.step{position:relative;padding:14px 16px 14px 18px;background:var(--surface);border:1px solid var(--edge);border-left:0}
+.step:first-child{border-left:1px solid var(--edge);border-radius:14px 0 0 14px}
+.step:last-child{border-radius:0 14px 14px 0}
+.step b{display:block;font-family:var(--serif);font-size:20px;line-height:1.1;color:var(--forest)}
+.step small{color:var(--muted);font-size:13px}
+.step.done{background:var(--mint)}
+.step.now{background:var(--forest);color:#fff}.step.now b{color:var(--honey)}.step.now small{color:#c9dbd2}
+.medcard{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:14px 16px}
+.cover{width:64px;height:64px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:26px;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tagbtn{border:1.5px solid var(--edge);background:var(--surface);border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px;min-height:38px}
+.tagbtn[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.msg{padding:12px 16px;border-radius:16px;max-width:88%}
+.msg.bot{background:var(--surface);border:1px solid var(--edge);border-top-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--forest);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.msg a{font-weight:700}
+.chatform{display:flex;gap:10px;max-width:760px;margin-top:14px}
+.calc{display:grid;grid-template-columns:minmax(260px,1fr) 1.3fr;gap:18px;align-items:start}
+.rng{margin:14px 0}
+.rng label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:4px}
+.rng input{width:100%;accent-color:var(--teal);height:28px}
+.idea{display:flex;flex-direction:column;gap:8px}
+.idea .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.matrix td,.matrix th{text-align:center;padding:9px 6px}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.cell{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--edge);background:var(--paper);font-weight:800;color:var(--muted)}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--forest);color:#fff;padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:rgba(20,51,42,.55);z-index:40;display:grid;place-items:center;padding:18px}
+.modal{background:var(--surface);border-radius:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:26px 28px;position:relative}
+.note{background:#f5ead0;border-radius:12px;padding:12px 16px;font-size:14px;color:#6b5210}
+.q li{margin-bottom:8px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:16px}
+.eq i{width:3px;background:#fff;animation:eq .8s infinite ease-in-out;border-radius:2px}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:15px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .app{grid-template-columns:208px minmax(0,1fr)}
+  main,.side,.nav{min-width:0}
+  .kpis{grid-template-columns:1fr 1fr}
+  .side{padding:16px 10px;gap:12px}
+  .side-foot,.brand small{display:none}
+  .brand{gap:8px;padding:0 2px}.brand b{font-size:17px}
+  .role{grid-template-columns:1fr}
+  .nav a{padding:10px 8px;gap:8px;font-size:14px}
+  .nav a[aria-current=page]::before{left:-10px}
+  main{padding:22px 16px 60px}
+  h1{font-size:34px}
+  .g2,.g3,.g4,.calc{grid-template-columns:minmax(0,1fr)}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .path{grid-template-columns:1fr 1fr}
+  .step{border-left:1px solid var(--edge)!important;border-radius:0!important}
+  .checks{grid-template-columns:1fr}
+  .board-wrap{height:calc(100vh - 250px)}
+  .legend{display:none}
+}
+/* ---------- золотая библиотека ---------- */
+body.gold{background:linear-gradient(180deg,#f6e9c6 0,#fbf5e6 460px,#fbf6ea 100%) fixed}
+.lib{--g-line:#e2cb8c;--g-deep:#7d5f12;--card:#fffdf6}
+.lib svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lib-hero{position:relative;border-radius:28px;padding:40px 40px 30px;text-align:center;color:var(--forest);background:radial-gradient(120% 140% at 50% -20%,#fff6d9 0,#f4dc9a 38%,#e3bd66 70%,#c6a14a 100%);box-shadow:0 18px 40px rgba(125,95,18,.22);overflow:hidden}
+.lib-hero::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.75);border-radius:20px;pointer-events:none}
+.lib-hero::after{content:"";position:absolute;left:50%;top:-250px;width:760px;height:760px;transform:translateX(-50%);border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,transparent 0 46px,rgba(255,255,255,.3) 46px 47px)}
+.lib-hero>*{position:relative;z-index:1}
+.lib-kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--mind);margin-bottom:10px}
+.lib-hero h1{font-size:50px;color:var(--forest);max-width:680px;margin:0 auto 10px;text-wrap:balance}
+.lib-hero p{font-size:17px;max-width:600px;margin:0 auto 22px;text-wrap:balance}
+.lib-search{display:flex;gap:8px;max-width:640px;margin:0 auto;background:var(--card);border:1px solid #b9953f;border-radius:18px;padding:7px;box-shadow:0 8px 22px rgba(90,66,10,.18)}
+.lib-search input[type=search]{border:0;background:transparent;font-size:17px;min-width:0;padding:10px 12px}
+.lib-search button{flex:none;border:0;border-radius:12px;padding:0 20px;min-height:48px;font-weight:700;background:var(--forest);color:var(--honey)}
+.lib-search button:hover{background:var(--teal);color:#fff}
+.needs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;max-width:780px}
+.need{border:1px solid rgba(20,51,42,.22);background:rgba(255,253,246,.72);border-radius:99px;padding:8px 15px;min-height:40px;font-weight:700;font-size:14px;color:var(--forest)}
+.need:hover{background:#fffdf6;border-color:var(--forest)}
+.need[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--honey)}
+.lib-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--g-line);border-radius:14px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:8px 13px;min-height:38px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button:hover{color:var(--forest);background:#f7edd2}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,#f0d58c,#c6a14a);color:var(--forest)}
+.myshelf{border:1px solid var(--g-line);background:var(--card);border-radius:14px;padding:10px 16px;min-height:46px;font-weight:700;font-size:14px;color:var(--forest)}
+.myshelf:hover{border-color:var(--gold)}
+.myshelf[aria-pressed=true]{background:var(--forest);color:var(--honey);border-color:var(--forest)}
+.secs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}
+.secs button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--g-line);background:var(--card);border-radius:16px;padding:12px 14px;min-height:62px;font-weight:700;font-size:14px;line-height:1.25;color:var(--forest)}
+.secs button svg{width:26px;height:26px;flex:none;color:var(--g-deep)}
+.secs button span{flex:1;min-width:0}
+.secs button i{font-style:normal;font-family:var(--serif);font-size:22px;color:var(--g-deep)}
+.secs button:hover{border-color:var(--gold);box-shadow:0 6px 16px rgba(125,95,18,.14)}
+.secs button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.secs button[aria-pressed=true] svg,.secs button[aria-pressed=true] i{color:var(--honey)}
+.shelf{margin-top:34px}
+.shelf-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.shelf-h h2{color:var(--forest)}
+.shelf-h>span:last-child{margin-left:auto;font-size:13px;color:var(--g-deep);font-weight:700;white-space:nowrap}
+.shelf-h h2+span::before{content:""}
+.shelf-h::after{content:"";order:2;flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.shelf-h>span:last-child{order:3;margin-left:0}
+.shelf-i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--honey);flex:none}
+.shelf-i svg{width:21px;height:21px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.lc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--g-line);border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(125,95,18,.08);transition:box-shadow .2s,transform .2s}
+.lc:hover{box-shadow:0 14px 30px rgba(125,95,18,.2);transform:translateY(-2px)}
+.lc-cover{position:relative;display:grid;place-items:center;height:116px;border:0;padding:0;color:var(--forest);background:repeating-radial-gradient(circle at 50% 50%,transparent 0 17px,rgba(255,255,255,.38) 17px 18px),linear-gradient(135deg,#f6e3a9,#e6c474 50%,#c6a14a)}
+.medal{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--honey);box-shadow:0 0 0 4px rgba(255,253,246,.7),0 0 0 6px rgba(20,51,42,.35)}
+.medal svg{width:30px;height:30px}
+.lc-min,.lc-new{position:absolute;top:10px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.lc-min{right:10px;background:rgba(255,253,246,.9);color:var(--forest)}
+.lc-new{left:10px;background:var(--teal);color:#fff}
+.lc-body{display:flex;flex-direction:column;flex:1;padding:14px 16px 12px;min-width:0}
+.lc-sec{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--teal);margin-bottom:6px}
+.lc h3{margin:0 0 6px;font-size:23px;line-height:1.1}
+.lc h3 button{border:0;background:none;padding:0;text-align:left;font:inherit;color:var(--forest)}
+.lc h3 button:hover{color:var(--teal)}
+.lc p{font-size:13.5px;line-height:1.45;color:var(--muted);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lib p.empty{font-style:italic;opacity:.75}
+.lc .pl{margin-top:auto;border-top:1px solid #efe2bd;padding:10px 0 0;gap:10px}
+.lib .pl .pb{width:44px;height:44px;background:linear-gradient(135deg,#f3da92,#c6a14a);box-shadow:0 3px 8px rgba(125,95,18,.3)}
+.lib .pl .pb:hover{background:var(--forest)}
+.lib .pl .pb svg{fill:var(--forest);stroke:none}
+.lib .pl .pb:hover svg{fill:var(--honey)}
+.lib .pl .pb svg path[stroke]{fill:none;stroke:var(--forest)}
+.lib .pl .pb:hover svg path[stroke]{stroke:var(--honey)}
+.lib .pl .pb .eq i{background:var(--forest)}.lib .pl .pb:hover .eq i{background:var(--honey)}
+.lib .bar{background:#efe2bd}.lib .bar i{background:var(--teal)}
+.fav{width:40px;height:40px;border-radius:12px;border:1px solid var(--g-line);background:transparent;display:grid;place-items:center;flex:none;color:var(--g-deep)}
+.fav svg{width:19px;height:19px}
+.fav:hover{background:#f7edd2}
+.fav[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--honey)}
+.fav[aria-pressed=true] svg{fill:var(--honey)}
+.found{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.found b{font-family:var(--serif);font-size:28px;color:var(--forest)}
+.reset{border:0;background:none;color:var(--teal);font-weight:700;text-decoration:underline;min-height:40px}
+.hint{color:var(--g-deep);background:#f7edd2;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.lib-foot{margin-top:40px;text-align:center;border-radius:22px;padding:28px 22px;background:var(--forest);color:var(--paper)}
+.lib-foot p{font-family:var(--serif);font-size:25px;line-height:1.25;color:var(--honey);max-width:620px;margin:0 auto 10px;text-wrap:balance}
+.lib-foot small{color:#b9cdc4}
+.modal.libm{background:linear-gradient(180deg,#f8eac0 0,#fffdf6 170px);border:1px solid var(--g-line);max-width:520px}
+.libm .medal{margin:4px 0 16px 4px}
+.libm h2{margin-bottom:10px}
+.libm .pl{border-top:1px solid #efe2bd;margin-top:14px}
+.ltag{font-size:12px;font-weight:700;border:1px solid var(--g-line);border-radius:99px;padding:3px 10px;color:var(--g-deep);background:#fffdf6}
+.like{margin-top:16px;border-top:1px solid var(--g-line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.like button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--g-line);background:#fffdf6;border-radius:12px;padding:10px 12px;min-height:44px;font-weight:700;color:var(--forest)}
+.like button:hover{border-color:var(--forest)}
+.like i{font-style:normal;color:var(--g-deep);white-space:nowrap}
+.np{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:12px;width:min(360px,calc(100vw - 36px));background:var(--forest);color:#fff;border:1px solid var(--gold);border-radius:18px;padding:10px 14px 10px 10px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.np[hidden]{display:none}
+.np-b{width:44px;height:44px;border-radius:50%;border:0;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#f3da92,#c6a14a)}
+.np-b svg{width:18px;height:18px;fill:var(--forest)}
+.np-t{flex:1;min-width:0}.np-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .bar{background:rgba(255,255,255,.2)}.np .bar i{background:var(--honey)}
+@media (max-width:1100px){.secs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .lib-hero{padding:28px 18px 22px;border-radius:22px}
+  .lib-hero h1{font-size:36px}
+  .lib-hero p{font-size:15.5px}
+  .lib-search{flex-direction:column;gap:6px}
+  .lib-search input[type=search]{text-align:center}
+  .needs{gap:6px}.need{font-size:13px;padding:7px 12px}
+  .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .myshelf{width:100%}
+}
+@media (max-width:600px){
+  .secs{gap:8px}.secs button{padding:10px;font-size:13px;gap:8px}.secs button svg{width:22px;height:22px}.secs button i{font-size:19px}
+  .lgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .lc{flex-direction:row}
+  .lc-cover{width:84px;height:auto;flex:none}
+  .lc .medal{width:46px;height:46px}.lc .medal svg{width:23px;height:23px}
+  .lc-min{top:auto;bottom:8px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;padding:2px 8px}
+  .lc-new{top:8px;left:50%;transform:translateX(-50%);font-size:10px;padding:2px 7px}
+  .lc-body{padding:12px}
+  .lc h3{font-size:20px}
+  .shelf-h h2{font-size:24px}.shelf-h>span:last-child{display:none}
+  .app{grid-template-columns:82px minmax(0,1fr)}
+  .side{padding:12px 6px;gap:10px}
+  .brand{justify-content:center}.brand>div:last-child{display:none}
+  .role{padding:3px;gap:2px;border-radius:12px}.role button{font-size:10.5px;padding:8px 0}
+  .nav a{flex-direction:column;gap:4px;padding:9px 1px;font-size:11px;line-height:1.2;text-align:center}
+  .nav a[aria-current=page]::before{left:-6px}
+  main{padding:14px 10px 90px}
+  h1{font-size:30px}
+  .lib-hero{padding:22px 10px 18px}.lib-hero h1{font-size:28px}
+  .secs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.secs button{padding:8px;font-size:12px;gap:4px}.secs button svg{display:none}
+  .path{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .needs{gap:5px}.need{font-size:12px;padding:6px 9px}
+  .lib-search input[type=search]{font-size:14.5px}
+  .lc-cover{width:58px}.lc .medal{width:40px;height:40px}.lc .medal svg{width:20px;height:20px}
+  .lc-body{padding:10px}
+  .np{left:90px;right:8px;bottom:8px;width:auto}
+  .calc .card{min-width:0;padding:14px 10px}.calc table{font-size:12px;width:100%}.calc .tablewrap table{min-width:0}.calc th,.calc td{padding:7px 4px;white-space:normal}.calc th{font-size:10px;letter-spacing:0}.calc td.num{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo" aria-hidden="true">Г</div><div><b>Гульнара Хакимова</b><small>кабинет · всё по проекту</small></div></div>
+    <nav class="nav" id="nav" aria-label="Разделы"></nav>
+    <div class="side-foot"><b>Не для участниц.</b> Составлено по разговору Светланы и Гульнары от 18.12.2026 и материалам проекта.</div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript>Для просмотра прототипа нужен JavaScript.</noscript>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('ru-RU');
+const rub=n=>nf.format(Math.round(n))+'\u00a0₽';
+
+/* ---------- состояние ---------- */
+const KEY='gulnara_kabinet_demo_v1';
+let S={role:'user',reports:{},prog:{},access:{},calc:{in:1000,c1:4,c2:3,c3:10,c4:2,c5:5},cur:3};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+if(!Object.keys(S.reports).length){
+  S.reports[1]={sleep:true,sleepTime:'21:40',nocaf:true,nomeat:true,nosugar:false,walk:true,move:true,thoughts:'Заметила, как много мыслей про завтрашний день. Отпустила.'};
+  S.reports[2]={sleep:true,sleepTime:'21:55',nocaf:true,nomeat:true,nosugar:true,walk:true,move:false,thoughts:''};
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3200)}
+
+/* ---------- значки ---------- */
+const IC={
+ home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+ grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+ sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+ head:'M4 15v-3a8 8 0 0 1 16 0v3M4 15h4v5H5a1 1 0 0 1-1-1zM20 15h-4v5h3a1 1 0 0 0 1-1z',
+ play:'M7 4l13 8-13 8z',
+ chat:'M4 5h16v11H9l-5 4z',
+ map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+ doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
+ chart:'M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-9',
+ lock:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',
+ spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'
+};
+const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+
+/* ---------- данные линейки (из разговора 18.12.2026) ---------- */
+const P={
+ game:{ghost:1,kind:'Вход · идея',name:'Бесплатная тропа',price:'бесплатно',meta:'Игра «Карта моего счастья»: 10–15 минут, первый результат сразу',
+   who:'Новые люди из постов, эфиров и рекламы',format:'Короткий маршрут в игре: замер, выбор темы, одно действие',dur:'10–15 минут',role:'Единая точка входа вместо разрозненных ссылок',status:'Из концепции от 15.12.2026. В разговоре 18.12 не обсуждалась',next:'Решить, нужна ли игра как оболочка или достаточно приложения «Рычаги счастья»',ask:['Остаётся ли идея игры в планах на 2027 год']},
+ content:{entry:1,kind:'Вход',name:'Контент и эфиры',price:'бесплатно',meta:'Telegram-канал, YouTube, эфиры, ритуалы',
+   who:'Подписчики и новая аудитория',format:'Посты, видео, живые эфиры, тест',dur:'постоянно',role:'Приводит людей в первую покупку',status:'Telegram-канал устарел и «скучный», по словам Гульнары. YouTube только начат. В соцсети выходить она не любит',next:'Переписать Telegram-канал в стиле «Рычагов счастья»: тот же визуал, те же схемы',ask:['Кто ведёт контент после ухода от прежней схемы','Какие площадки оставляем']},
+ diag:{ghost:1,kind:'Из прежних материалов',name:'Диагностическая консультация',price:'5 000 ₽',meta:'Из бренд-бука 15.12.2026',
+   who:'Тем, кому нужен личный разбор до выбора программы',format:'Индивидуальная консультация',dur:'1 встреча',role:'Мост к индивидуальным программам',status:'В разговоре 18.12 не упоминалась. Место в линейке не подтверждено',next:'Спросить, остаётся ли продукт',ask:['Оставляем ли диагностику и как она связана с Трансформацией']},
+ ryc:{kind:'Входной продукт · трипвайр',name:'Рычаги счастья',price:'2 990 ₽',priceNote:'В разговоре Гульнара назвала диапазон 1 000–3 000 ₽',meta:'3 дня · приложение · 9 рычагов · карта и план',
+   who:'Все, кто пришёл из контента, эфиров, рекламы',format:'Приложение: 9 рычагов, 32 парных вопроса, круговая карта, 63 привычки, план, вебинар на 29 минут, медитация «Активация талантов»',dur:'3 дня',role:'Первая покупка. Из неё человек идёт во флагман «Богатые и счастливые»',status:'Готово. Приложение работает на временном сервере, подготовлен перенос на сервер Гульнары',next:'После паспорта предложить «Богатые и счастливые». Переписать визуал канала под ту же схему',ask:['Ссылка оплаты','Срок доступа к приложению']},
+ act:{ghost:1,kind:'Из прежних материалов',name:'Активатор',price:'1 990 ₽ / мес',meta:'Подписка на практики',
+   who:'Тем, кто хочет держать практику между программами',format:'Библиотека практик, ежемесячное обновление',dur:'ежемесячно',role:'Повторная выручка и удержание',status:'Из концепции игры. В разговоре 18.12 не упоминался',next:'Решить, нужна ли подписка. Платформа уже содержит библиотеку практик',ask:['Оставляем ли подписку и что в неё входит']},
+ rost:{ghost:1,kind:'Из прежних материалов',name:'Рост',price:'990 ₽',meta:'Два марафона по 990 ₽',
+   who:'Из бренд-бука: тем, кто хочет двигаться дальше без большой программы',format:'Марафоны',dur:'—',role:'Ступень между входом и флагманом (по бренд-буку)',status:'Роль и ступень не уточнены',next:'Спросить место «Роста» в линейке',ask:['Отдельный ли это продукт и на какой ступени']},
+ bis:{flag:1,kind:'Флагман',name:'Богатые и счастливые',price:'47 500 ₽',priceNote:'Цена записи. Раньше вживую стоило 111 000 ₽. Гульнара хочет оставить 47 500 ₽',meta:'7 дней · запись + 2 живых вебинара · отчёты каждый день',
+   who:'Выпускницы «Рычагов счастья» и подписчики',format:'Запись из 7 видео («ключей») плюс живой «нулевой» входной вебинар и вебинар с индивидуальными ченнелингами. Каждый день: тело, настрой, медитация, разбор. Ежедневный отчёт: сон до 22:00, без кофеина, мяса и сахара, прогулка, движение, «рыбалка мыслей». Книга 5D как методичка',dur:'7 дней (в приложении сейчас «28 дней»: 7 + 21 день внедрения, уточнить)',role:'Главная выручка и вход во все дорогие программы',status:'Старая форма, по словам Гульнары, устарела, и она стесняется её продавать. Нужно переписать и перезаписать. Идея: в январе провести 7 дней вживую в мини-группе и записать',next:'Перезапись 7 видео, переупаковка в стиле «Рычагов счастья», платформа',ask:['7 дней или 7 + 21 день','Как часто живые вебинары','Срок доступа']},
+ fin:{kind:'Групповая программа',name:'Финансовая психология',price:'190 000 ₽',priceNote:'Сейчас 166 000 ₽. Гульнара хочет поднять до 190 000 ₽ (+24 000 ₽, +14,5%)',meta:'2 месяца · 16 встреч · мини-группа',
+   who:'Эксперты, у кого главный рычаг — деньги и дело',format:'16 встреч в мини-группе: терапии, сессии, лекции, гипноз. Групповая и индивидуальная работа',dur:'2 месяца',role:'Следующая ступень после «Богатые и счастливые» (ветка про деньги)',status:'Программу переписывают: групповые и индивидуальные сессии. Новая цена пока не введена',next:'Дописать программу, определить дату новой цены',ask:['С какого потока цена 190 000 ₽']},
+ biz:{kind:'Индивидуально',name:'Бизнес',price:'330 000 ₽ / мес',priceNote:'Обычно 3 месяца: 3 × 330 000 = 990 000 ₽',meta:'Сопровождение на бизнес · род и стратегическая сессия',
+   who:'Предприниматели и эксперты, которым нужна личная работа на бизнес',format:'Индивидуальное сопровождение: род, стратегическая сессия, сборка всего вместе',dur:'1–3 месяца',role:'Дорогая ступень после флагмана',status:'Работает. Эти клиенты не входят в расчёт доли сотрудника',next:'Показать на платформе как заявку, без самостоятельной покупки',ask:['Как принимать заявки и кто делает первичный отбор']},
+ tr:{kind:'Индивидуально',name:'Трансформация',price:'60 000 ₽ / час',priceNote:'Раз в неделю по часу = 4 × 60 000 = 240 000 ₽ в месяц. По 2 часа — больше',meta:'Месяц · 2–3 часа в неделю · домашка · поддержка в чате',
+   who:'Тем, кому нужна личная работа: отношения, здоровье, деньги',format:'Месяц индивидуальной работы: встречи раз в неделю, домашнее задание, поддержка в чате между встречами включена',dur:'1 месяц',role:'Личная программа после флагмана',status:'В бренд-буке от 15.12 значилась как «Программа трансформации 60 000 ₽». Из разговора следует, что 60 000 ₽ — цена часа',next:'Поправить бренд-бук: цена за час, а не за программу',ask:['Подтвердить: 60 000 ₽ за час']},
+ smpk:{kind:'Обучение методу',name:'СМПК',price:'266 000 ₽ *',priceNote:'В записи «266 ценников»: вероятно, 266 000 ₽. Название «СМПК» расшифровка могла исказить',meta:'3–4 месяца · обучение методу Гульнары',
+   who:'Те, кто хочет научиться работать по её методу',format:'Обучение: как Гульнара работает',dur:'3–4 месяца',role:'Путь из клиента в практика',status:'Работает. Это отдельная ветка, не часть пути участницы',next:'Уточнить название и цену',ask:['Точное название программы','Подтвердить цену']},
+ upr:{ghost:1,kind:'Из прежних материалов',name:'Управление реальностью',price:'по формату',meta:'Тренинг онлайн или на выезде',
+   who:'Премиальная аудитория',format:'Тренинг',dur:'—',role:'Премиум (по концепции от 15.12)',status:'В разговоре 18.12 не упоминался',next:'Спросить, продолжается ли',ask:['Остаётся ли в линейке']}
+};
+const NODES=[
+ ['game',20,60,230,160],['content',20,245,230,175],['diag',20,440,230,140],
+ ['ryc',330,210,250,180],['act',330,430,250,120],['rost',330,580,250,100],
+ ['bis',670,150,290,250],['smpk',670,470,290,150],
+ ['fin',1060,20,290,170],['biz',1060,215,290,170],['tr',1060,410,290,190],['upr',1060,625,290,95]
+];
+const EDGES=[['content','ryc','эфиры, посты'],['game','ryc','покупка'],['ryc','bis','паспорт'],
+ ['bis','fin','деньги'],['bis','biz','бизнес'],['bis','tr','личная работа'],['bis','smpk','хотят учиться методу',1],['ryc','act','держать практику',1]];
+
+/* ---------- маршруты ---------- */
+const NAV=[['materialy','Все материалы','home'],['karta','Карта линейки','map'],['obsudili','Что обсудили','doc'],['put','Путь и деньги','chart'],['dostupy','Доступы','lock'],['idei','Идеи упаковки','spark'],['servery','Серверы и запуск','grid']];
+function parse(){const h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);return{name:h[0]||'',arg:h[1]}}
+function go(h){location.hash='#/'+h}
+function renderNav(r){
+  $('#nav').innerHTML=NAV.map(([k,t,i])=>`<a href="#/${k}" ${k===r.name?'aria-current="page"':''}>${ico(i)}<span>${t}</span></a>`).join('');
+}
+function render(){
+  const r=parse();
+  if(!NAV.some(x=>x[0]===r.name))return go('materialy');
+  save();renderNav(r);
+  const v={materialy:vMat,karta:vKarta,obsudili:vObs,put:vPut,dostupy:vDost,idei:vIdei,servery:vServ}[r.name];
+  document.body.classList.toggle('gold',r.name==='meditacii');
+  const m=$('#main');m.innerHTML=v(r);
+  document.title=NAV.find(x=>x[0]===r.name)[1]+' · Кабинет Гульнары Хакимовой';
+  window.scrollTo(0,0);
+  if(r.name==='karta')initBoard();
+  if(r.name==='put')initCalc();
+}
+/* ---------- все материалы ---------- */
+const MAT=[
+ ['Платформа участниц','Программы, золотая библиотека, «Рычаги счастья», «Богатые и счастливые». Так это увидит участница.','https://garmonialifes-cyber.github.io/rychagi-demo/platforma/','Открыть платформу'],
+ ['Приложение «Рычаги счастья»','Рабочий показ: девять стоянок, карта счастья, привычки. Спрашивает код доступа.','https://garmonialifes-cyber.github.io/rychagi-demo/','Открыть приложение'],
+ ['Бренд-бук','Миссия, ценности, цвета, шрифты и голос бренда.','https://garmonialifes-cyber.github.io/rychagi-schastya/brendbuk/','Открыть бренд-бук'],
+ ['Экспедиция счастья','Набросок игры как входа в линейку. Из прежних материалов.','https://garmonialifes-cyber.github.io/rychagi-schastya/expedition/','Открыть набросок']
+];
+function vMat(){
+  return `<div class="head"><div class="kicker">Для Гульнары</div><h1>Все материалы</h1><p class="lead">Здесь собирается всё по проекту. Участницы этот кабинет не видят: у них своя платформа по другой ссылке.</p></div>
+  <div class="grid g2">${MAT.map(([t,d,u,b])=>`<div class="card idea"><h3>${t}</h3><p style="margin:0">${d}</p><p style="margin:14px 0 0"><a class="btn ghost small" href="${u}" target="_blank" rel="noopener">${b} ↗</a></p></div>`).join('')}</div>
+  <h2 style="margin:30px 0 12px">Разделы кабинета</h2>
+  <div class="grid g3">${NAV.slice(1).map(([k,t])=>`<a class="card" href="#/${k}" style="text-decoration:none;color:inherit"><h3 style="margin:0">${t}</h3></a>`).join('')}</div>`;
+}
+/* ---------- серверы и запуск ---------- */
+function vServ(){
+  const rows=[['Сервер в Москве, тариф «Старт»','Приложение, платформа, все данные участниц. 1 ядро, 2 ГБ памяти, диск 40 ГБ, Ubuntu 24.04','729 ₽'],['Сервер в Амстердаме, тариф «Старт»','Бот, напоминания, ИИ-помощник и проверка, жив ли основной. Без персональных данных','899 ₽'],['Хранилище S3 в России','Резервные копии отдельно от сервера','от 300 ₽']];
+  return `<div class="head"><div class="kicker">Для Гульнары и помощницы</div><h1>Серверы и запуск</h1><p class="lead">Два сервера берём сразу, в одном кабинете FirstVDS. Цены сняты с сайта 26.12.2026.</p></div>
+  <div class="tablewrap"><table><thead><tr><th>Что</th><th>Для чего</th><th class="num">В месяц</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="num"><b>${r[2]}</b></td></tr>`).join('')}<tr><td><b>Итого</b></td><td>Домен и работа специалиста оплачиваются отдельно</td><td class="num"><b>от 1\u00a0928 ₽</b></td></tr></tbody></table></div>
+  <h2 style="margin:30px 0 12px">Как заказать</h2>
+  <div class="card"><ol class="q" style="margin:0;padding-left:20px">
+   <li>Откройте <a href="https://firstvds.ru/?from=1287951" target="_blank" rel="noopener">firstvds.ru</a> и зарегистрируйтесь на ИП Гульнары и её почту. Новому клиенту по этой ссылке дают скидку 25% на первый месяц.</li>
+   <li>Первый сервер: VPS, вкладка «Москва», тариф «Старт», диск 40 ГБ.</li>
+   <li>Второй сервер: вкладка «Амстердам», тариф «Старт».</li>
+   <li>На обоих: Ubuntu 24.04, оплата помесячная. Дополнительные услуги не нужны.</li>
+   <li>IP-адреса и пароли сохраните в менеджере паролей. Пароли не пересылайте в мессенджерах и не вставляйте в чаты с ИИ.</li>
+  </ol></div>
+  <div class="note" style="margin-top:16px">Основной сервер стоит в России, потому что персональные данные граждан России по закону 152-ФЗ хранятся в базе в России. С московского сервера недоступен Telegram API, поэтому для бота и напоминаний нужен второй.</div>
+  <h2 style="margin:30px 0 12px">Что доделываем до переноса</h2>
+  <div class="grid g2"><div class="card"><h3>Доступ после оплаты</h3><p style="margin:0">Оплата в Продамусе открывает доступ. Участница получает письмо со ссылкой и сама задаёт пароль.</p></div><div class="card"><h3>Материалы только своим</h3><p style="margin:0">Аудио и видео открываются вошедшей участнице с действующим доступом.</p></div><div class="card"><h3>Резервные копии</h3><p style="margin:0">Копии лежат отдельно от сервера и каждую неделю проверяются восстановлением.</p></div><div class="card"><h3>Кто что делает</h3><p style="margin:0">Приложение дорабатывает Майя, агент Светланы. Технический специалист переносит и подключает Продамус и почту. Приёмку проводит Майя.</p></div></div>`;
+}
+/* ---------- Гульнара: карта линейки ---------- */
+function vKarta(){
+  const path=2990+47500+190000;
+  return `<div class="head"><div class="kicker">Для Гульнары</div><h1>Карта линейки</h1><p class="lead">Все продукты на одном поле. Двигайте поле, нажимайте на карточку, чтобы увидеть детали.</p></div>
+  <div class="kpis"><div class="kpi"><b>6</b><span>ступеней в живой линейке и 5 из прежних материалов</span></div><div class="kpi"><b>2 990 → 330 000</b><span>от входа до дорогой индивидуальной работы, ₽</span></div><div class="kpi"><b>${nf.format(path)} ₽</b><span>путь одного человека: Рычаги → БИС → Финансовая психология</span></div><div class="kpi"><b>10</b><span>вопросов к Гульнаре, <a href="#/obsudili">смотреть</a></span></div></div>
+  <div class="board-wrap" id="bw" aria-label="Карта линейки: поле можно двигать мышью или пальцем">
+   <div class="world" id="world"><svg class="edges" id="edges" width="1370" height="820" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#186e63"/></marker></defs></svg></div>
+   <div class="legend"><span><i style="background:var(--mint)"></i>вход</span><span><i style="background:var(--surface)"></i>продукт</span><span><i style="background:var(--forest);border-color:var(--gold)"></i>флагман</span><span><i style="border-style:dashed"></i>из прежних материалов</span></div>
+   <div class="bc"><button type="button" data-act="zoom" data-d="-1" aria-label="Уменьшить">−</button><button type="button" data-act="zoom" data-d="1" aria-label="Увеличить">+</button><button type="button" class="wide" data-act="fit">Вся карта</button></div>
+   <aside class="drawer" id="drawer" aria-label="Описание продукта"></aside>
+  </div>`;
+}
+let view={s:1,x:0,y:0};
+function setView(){const w=$('#world');if(w)w.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`}
+function fit(){const b=$('#bw');if(!b)return;const W=b.clientWidth,H=b.clientHeight;view.s=Math.min((W-20)/1370,(H-20)/820,1.1);view.x=(W-1370*view.s)/2;view.y=(H-820*view.s)/2;setView()}
+function zoomAt(f,cx,cy){const b=$('#bw');const ns=Math.min(2.2,Math.max(.3,view.s*f));const k=ns/view.s;cx=cx??b.clientWidth/2;cy=cy??b.clientHeight/2;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.s=ns;setView()}
+function initBoard(){
+  const world=$('#world'),edges=$('#edges');
+  const pos={};
+  NODES.forEach(([id,x,y,w,h])=>{
+    pos[id]={x,y,w,h};const p=P[id];
+    const el=document.createElement('button');el.type='button';
+    el.className='node '+(p.flag?'flag':p.entry?'entry':p.ghost?'ghost':'');el.dataset.id=id;
+    el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+    el.innerHTML=`<span class="nk">${p.kind}</span><span class="nt">${p.name}</span><span class="np">${p.price}</span><span class="nm">${p.meta}</span>`;
+    el.setAttribute('aria-label',`${p.name}, ${p.price}`);
+    world.appendChild(el);
+  });
+  const band=document.createElement('div');band.className='node band';band.style.cssText='left:20px;top:745px;width:1330px;height:60px';
+  band.innerHTML='<span class="nt">Платформа</span><span class="nm">один вход, один кабинет, доступы по ступеням: уроки, медитации, записи эфиров, отчёты, ИИ-помощник</span>';world.appendChild(band);
+  edges.querySelectorAll('path').forEach(e=>e.remove());
+  EDGES.forEach(([a,b,label,dash])=>{
+    const A=pos[a],B=pos[b];let p1,p2,hz=true;
+    if(B.x>A.x+A.w-20){p1={x:A.x+A.w,y:A.y+A.h/2};p2={x:B.x,y:B.y+B.h/2}}
+    else if(B.y>A.y){hz=false;p1={x:A.x+A.w/2,y:A.y+A.h};p2={x:B.x+B.w/2,y:B.y}}
+    else{hz=false;p1={x:A.x+A.w/2,y:A.y};p2={x:B.x+B.w/2,y:B.y+B.h}}
+    const dx=(p2.x-p1.x)/2,dy=(p2.y-p1.y)/2;
+    const d=hz?`M${p1.x},${p1.y} C${p1.x+dx},${p1.y} ${p2.x-dx},${p2.y} ${p2.x},${p2.y}`:`M${p1.x},${p1.y} C${p1.x},${p1.y+dy} ${p2.x},${p2.y-dy} ${p2.x},${p2.y}`;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke','#186e63');path.setAttribute('stroke-width','2.2');path.setAttribute('marker-end','url(#ah)');
+    if(dash)path.setAttribute('stroke-dasharray','7 6');edges.appendChild(path);
+    const l=document.createElement('span');l.className='elabel';l.textContent=label;l.style.left=((p1.x+p2.x)/2)+'px';l.style.top=((p1.y+p2.y)/2)+'px';world.appendChild(l);
+  });
+  fit();
+  const bw=$('#bw');let drag=null;
+  bw.addEventListener('pointerdown',e=>{if(e.target.closest('.node,.bc,.drawer,.legend'))return;drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};bw.setPointerCapture(e.pointerId);bw.classList.add('drag')});
+  bw.addEventListener('pointermove',e=>{if(!drag)return;view.x=drag.vx+e.clientX-drag.x;view.y=drag.vy+e.clientY-drag.y;setView()});
+  const end=()=>{drag=null;bw.classList.remove('drag')};bw.addEventListener('pointerup',end);bw.addEventListener('pointercancel',end);
+  bw.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const r=bw.getBoundingClientRect();zoomAt(e.deltaY<0?1.1:.9,e.clientX-r.left,e.clientY-r.top)}else{view.x-=e.deltaX;view.y-=e.deltaY;setView()}},{passive:false});
+}
+function openDrawer(id){
+  const p=P[id];const dr=$('#drawer');
+  $$('.node').forEach(n=>n.classList.toggle('sel',n.dataset.id===id));
+  const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
+  dr.innerHTML=`<button class="x" type="button" data-act="closedrawer" aria-label="Закрыть">×</button><span class="chip ${p.ghost?'grey':'gold'}">${p.kind}</span><h2 style="margin-top:12px">${p.name}</h2><p style="font-weight:800;font-size:22px;color:var(--teal);margin:6px 0 0">${p.price}</p>${p.priceNote?`<p class="muted" style="font-size:14px">${p.priceNote}</p>`:''}<dl>${row('Для кого',p.who)}${row('Формат',p.format)}${row('Срок',p.dur)}${row('Роль в линейке',p.role)}${row('Состояние',p.status)}${row('Что дальше',p.next)}${p.ask?`<dt>Что уточнить</dt><dd><ul style="margin:0;padding-left:18px">${p.ask.map(a=>`<li>${a}</li>`).join('')}</ul></dd>`:''}</dl>`;
+  dr.classList.add('open');
+}
+/* ---------- Гульнара: что обсудили ---------- */
+const OPEN=[
+ 'Общее название школы: «Академия счастья», «Финансовая психология» или «Деньги нового времени»? Люди приходят про деньги, а на деле за счастьем.',
+ 'СМПК: точное название и цена. В записи «266 ценников», вероятно 266 000 ₽.',
+ 'Финансовая психология: с какого потока цена 190 000 ₽ вместо 166 000 ₽?',
+ 'Трансформация: 60 000 ₽ за час, а не за программу? Тогда бренд-бук нужно поправить.',
+ '«Богатые и счастливые»: 7 дней или 7 дней и 21 день внедрения (в приложении «28 дней»)?',
+ 'Как часто проходят живые вебинары (нулевой и с ченнелингами): к каждому потоку или раз в месяц?',
+ 'Срок доступа к записи «Богатых и счастливых»: месяц, три месяца, навсегда?',
+ 'Что с «Активатором» (1 990 ₽ в месяц), «Ростом» (990 ₽), диагностикой (5 000 ₽) и «Управлением реальностью»: оставляем или убираем?',
+ 'Январская перезапись 7 дней вживую в мини-группе: даты, сколько человек, формат записи.',
+ 'Кто сопровождает платформу после запуска: куратор и дежурный агент-сторож.'
+];
+function vObs(){
+  const rows=['ryc','bis','fin','biz','tr','smpk'];
+  return `<div class="head"><div class="kicker">Разговор 18.12.2026</div><h1>Что обсудили</h1><p class="lead">Расшифровка разговора Светланы и Гульнары сведена в линейку, цели и вопросы. Цифры взяты из записи.</p></div>
+  <h2 style="margin-bottom:12px">Линейка</h2>
+  <div class="tablewrap"><table><thead><tr><th>Продукт</th><th class="num">Цена</th><th>Формат</th><th>Срок</th></tr></thead><tbody>${rows.map(id=>{const p=P[id];return `<tr><td><b>${p.name}</b><br><span class="muted" style="font-size:13px">${p.kind}</span></td><td class="num"><b>${p.price}</b></td><td>${p.meta}</td><td>${p.dur.split('(')[0]}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="muted" style="font-size:14px;margin-top:8px">Цены: 3 × 330 000 = 990 000 ₽. 4 × 60 000 = 240 000 ₽ в месяц при встрече раз в неделю. 190 000 − 166 000 = 24 000 ₽ (+14,5%). 47 500 ₽ ниже прежних 111 000 ₽ на 57%.</p>
+  <h2 style="margin:30px 0 12px">Что хочет Гульнара</h2>
+  <div class="grid g2"><div class="card"><ul class="q" style="margin:0;padding-left:18px"><li>Собрать новую систему на современном уровне, с ИИ, «чтобы работало и было не на соплях».</li><li>Вывести «Богатые и счастливые» на нормальные обороты: сейчас она почти никому не предлагает, форма устарела.</li><li>Донести методику до миллионов людей.</li><li>Переписать Telegram-канал в стиле «Рычагов счастья»: тот же визуал и схемы, вместо устаревшего «скучного».</li></ul></div>
+  <div class="card"><h3>Что предложено</h3><ul class="q" style="margin:0;padding-left:18px"><li>Образовательная платформа: текстовые уроки на 2–3 минуты, записи эфиров, подбор медитаций, задания, ИИ-помощник, свои доступы.</li><li>Записи эфиров загружает агент: режет, делает обложки и тайм-коды.</li><li>Тело собрать в уроки по 15 минут: сон, питание, движение. Настрой текстом или голосом, медитацию и разбор — аудио.</li><li>В январе провести 7 дней вживую в мини-группе и записать: живая энергия, запись выходит сильнее.</li><li>Нужен человек для сопровождения: быстро замечать, что отвалилось, и решать через агента.</li></ul></div></div>
+  <h2 style="margin:30px 0 12px">Как устроен путь</h2>
+  <div class="card mint"><p><b>Рычаги счастья</b> (вход) → <b>Богатые и счастливые</b> (флагман, книга как методичка) → <b>Финансовая психология</b> (группа) или <b>Бизнес</b> (индивидуально) или <b>Трансформация</b> (индивидуально). <b>СМПК</b> — отдельная ветка для тех, кто хочет научиться методу.</p></div>
+  <h2 style="margin:30px 0 12px">Что нужно уточнить у Гульнары</h2>
+  <div class="card"><ol class="q" style="margin:0;padding-left:20px">${OPEN.map(q=>`<li>${q}</li>`).join('')}</ol></div>
+  <div class="note" style="margin-top:16px"><b>Цифры, которые расшифровка могла исказить:</b> «266 ценников», «ценность 500» рядом с ценой 190 000 ₽, «последние потоки по сто один» (число участниц), год первого потока (в записи «1990», по смыслу 2021). Их нужно подтвердить.</div>`;
+}
+/* ---------- Гульнара: путь и деньги ---------- */
+function vPut(){
+  return `<div class="head"><div class="kicker">Расчёт</div><h1>Путь и деньги</h1><p class="lead">Сколько приносит один человек, который идёт по ступеням, и что даст поток в месяц.</p></div>
+  <div class="grid g3" style="margin-bottom:22px"><div class="kpi"><b>2 990 ₽</b><span>вход, «Рычаги счастья»</span></div><div class="kpi"><b>×15,9</b><span>скачок от входа к флагману 47 500 ₽. Между ними нет ступени</span></div><div class="kpi"><b>×4</b><span>скачок от флагмана к «Финансовой психологии» 190 000 ₽</span></div></div>
+  <div class="card" style="margin-bottom:18px"><h3>Один человек проходит весь путь</h3><p style="margin:0"><b>2 990 + 47 500 + 190 000 = 240 490 ₽</b>. До 1 000 000 ₽ нужно 22 продажи «Богатых и счастливых» по 47 500 ₽.</p></div>
+  <div class="calc"><div class="card"><h3>Калькулятор потока</h3><p class="muted" style="font-size:14px">Проценты условные, для примера. Подставьте свои цифры, это не прогноз.</p><div id="rngs"></div></div><div class="card" id="calcout"></div></div>`;
+}
+const CR=[['in','Новых людей на входе в месяц',100,5000,100,''],['c1','Купили «Рычаги счастья»',1,15,1,'%'],['c2','Из них купили флагман',1,15,1,'%'],['c3','Из флагмана купили Финансовую психологию',0,30,1,'%'],['c4','Из флагмана купили Бизнес (1 месяц)',0,10,1,'%'],['c5','Из флагмана купили Трансформацию (месяц, 1 час в неделю)',0,15,1,'%']];
+function initCalc(){
+  $('#rngs').innerHTML=CR.map(([k,t,mn,mx,st,u])=>`<div class="rng"><label for="r-${k}"><span>${t}</span><b id="v-${k}"></b></label><input id="r-${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${S.calc[k]}" data-k="${k}" data-u="${u}"></div>`).join('');
+  const calc=()=>{
+    const c=S.calc;CR.forEach(([k,,,,,u])=>{$('#v-'+k).textContent=(k==='in'?nf.format(c[k]):c[k]+'%')});
+    const n1=c.in*c.c1/100,n2=n1*c.c2/100,n3=n2*c.c3/100,n4=n2*c.c4/100,n5=n2*c.c5/100;
+    const rows=[['Рычаги счастья',n1,2990],['Богатые и счастливые',n2,47500],['Финансовая психология',n3,190000],['Бизнес, 1 месяц',n4,330000],['Трансформация, месяц',n5,240000]];
+    const tot=rows.reduce((s,r)=>s+r[1]*r[2],0);
+    $('#calcout').innerHTML=`<h3>Результат за месяц</h3><div class="tablewrap" style="margin:10px 0"><table><thead><tr><th>Ступень</th><th class="num">Покупок</th><th class="num">Выручка</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${(Math.round(r[1]*10)/10).toString().replace('.',',')}</td><td class="num">${rub(r[1]*r[2])}</td></tr>`).join('')}</tbody></table></div><p style="font-size:22px;margin:0"><b>Итого: ${rub(tot)}</b></p><p class="muted" style="font-size:13px;margin-top:8px">Без налогов, комиссий платежей и расходов на трафик. Долю куратора и затраты нужно вычесть отдельно.</p>`;
+  };
+  $$('#rngs input').forEach(i=>i.addEventListener('input',()=>{S.calc[i.dataset.k]=+i.value;save();calc()}));calc();
+}
+/* ---------- Гульнара: доступы ---------- */
+const COLS=['Гость','Рычаги','БИС','Фин. психология','Бизнес','Трансформация','СМПК'];
+const ROWS=[
+ ['Приложение «Рычаги счастья»',[0,1,1,1,1,1,1]],['7 дней «Богатые и счастливые»',[0,0,1,1,1,1,1]],['Библиотека медитаций',[0,1,1,1,1,1,1]],['Записи эфиров',[0,0,1,1,1,1,1]],['Живые вебинары потока',[0,0,1,1,1,1,1]],['ИИ-помощник',[0,1,1,1,1,1,1]],['Группа «Финансовая психология»',[0,0,0,1,0,0,0]],['Материалы индивидуальных программ',[0,0,0,0,1,1,0]],['Курс СМПК',[0,0,0,0,0,0,1]]
+];
+function vDost(){
+  const A=S.access;
+  return `<div class="head"><div class="kicker">Для Гульнары</div><h1>Доступы</h1><p class="lead">Кто что видит. Нажмите на ячейку, чтобы открыть или закрыть раздел для ступени.</p></div>
+  <div class="tablewrap"><table class="matrix"><thead><tr><th>Раздел</th>${COLS.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${ROWS.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${r[1].map((v,j)=>{const k=i+'-'+j,on=A[k]===undefined?v:A[k];return `<td><button class="cell" type="button" data-act="cell" data-k="${k}" aria-pressed="${!!on}" aria-label="${r[0]} — ${COLS[j]}">${on?'✓':'—'}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="muted" style="margin-top:12px">Срок доступа (например, 90 дней) и автоматическое открытие после оплаты настраиваются отдельно для каждого продукта. Нужно решение: сколько действует доступ к записи «Богатых и счастливых».</p>`;
+}
+/* ---------- Гульнара: идеи ---------- */
+const IDEAS=[
+ ['Чтобы приходило больше людей',[
+  ['Паспорт счастья как открытка для сторис','После «Рычагов счастья» человек получает красивую карточку 9:16: главный рычаг и сильные стороны. Кнопка «Поделиться». Каждый паспорт — бесплатная реклама.','средне','высокий'],
+  ['Подарить «Рычаги» подруге','При покупке — ссылка на вторую копию в подарок. Подарок покупают охотнее, чем «ещё одну программу».','быстро','высокий'],
+  ['Рассвет с Гульнарой','Бесплатная живая практика раз в неделю в 5 утра: такой формат уже собирал людей с разных континентов. Запись уходит в библиотеку.','быстро','высокий'],
+  ['Тест на входе','Короткий тест «Где мои большие деньги» ведёт сразу в нужную ступень, а не на общую страницу.','средне','средний']]],
+ ['Чтобы доходили до конца',[
+  ['Серия дней как игра','Ежедневный отчёт «Богатых и счастливых» становится серией: «5 дней подряд». В конце значок и открытка «7 из 7».','быстро','высокий'],
+  ['Уроки на 2–3 минуты и по 15','Вместо двухчасовых видео — главы. Читать и слушать можно с телефона по дороге.','средне','высокий'],
+  ['Аудио как главный формат','Настрой и медитации слушают в дороге. Лента «Медитация дня» и подбор практики по запросу.','средне','средний'],
+  ['Живая часть остаётся якорем','Два живых вебинара дают дату и ощущение события. Запись без них быстро забывают.','быстро','высокий']]],
+ ['Чтобы покупали следующий шаг',[
+  ['Ступень между 2 990 и 47 500 ₽','Скачок ×15,9. Проверить гипотезу: короткий продукт за 9 900–14 900 ₽ (например, 7 дней в записи без живой части) на небольшой группе.','средне','высокий'],
+  ['Рекомендация по паспорту','Платформа сама показывает следующий шаг по главному рычагу, без навязчивых рассылок: деньги → Финансовая психология, глубже → заявка на Трансформацию.','средне','высокий'],
+  ['Стена отзывов','«Километр отзывов» собрать в видео по 30 секунд и скрины внутри платформы и на страницах продаж. Только с согласия участниц.','быстро','высокий'],
+  ['Рассрочка в один клик','Продамус уже подключён: проверить условия рассрочки на суммы от 47 500 ₽ и вынести кнопку на каждую карточку.','быстро','средний']]],
+ ['Чтобы держалось без постоянного ручного труда',[
+  ['ИИ-помощник по материалам','Отвечает «где что лежит» и подбирает практику. Не даёт советов по здоровью, при тяжёлом состоянии ведёт к куратору.','средне','средний'],
+  ['Куратор и агент-сторож','Один человек быстро замечает, что отвалилось: код не пришёл, доступ не открылся. Агент каждый день сверяет оплаты и доступы.','быстро','высокий'],
+  ['Выгрузка эфиров агентом','Агент режет запись, делает обложки и тайм-коды, кладёт в библиотеку. Руками ничего не загружать.','средне','средний'],
+  ['Один кабинет вместо россыпи','Заменить бот-помощник, отдельные чаты и ссылки одним входом. Сейчас бот иногда слетает.','долго','высокий']]]
+];
+function vIdei(){
+  return `<div class="head"><div class="kicker">Для Гульнары</div><h1>Идеи упаковки</h1><p class="lead">Как сделать линейку современной и привлекательной и чтобы её продуктами пользовалось больше людей. Усилие и эффект указаны по моей оценке.</p></div>
+  ${IDEAS.map(([g,list])=>`<h2 style="margin:26px 0 12px">${g}</h2><div class="grid g2">${list.map(([t,d,e,i])=>`<div class="card idea"><h3>${t}</h3><p style="margin:0">${d}</p><div class="row"><span class="chip">эффект: ${i}</span><span class="chip grey">усилие: ${e}</span></div></div>`).join('')}</div>`).join('')}
+  <h2 style="margin:30px 0 12px">Название-зонтик</h2>
+  <div class="card mint"><p>Сейчас Гульнара называет дело то «онлайн-школой финансовой психологии», то «деньгами нового времени», хотя «все приходят быть счастливыми». Один общий зонтик («Академия счастья» или другое) собирает эти программы в одно место, а названия программ остаются внутри. Решает Гульнара.</p></div>
+  <h2 style="margin:30px 0 12px">Порядок сборки</h2>
+  <div class="grid g4"><div class="card"><span class="chip">1</span><h3 style="margin-top:8px">Решения</h3><p style="margin:0;font-size:14px">Ответы Гульнары на 10 вопросов, название, цены.</p></div><div class="card"><span class="chip">2</span><h3 style="margin-top:8px">Записать</h3><p style="margin:0;font-size:14px">В январе 7 дней вживую в мини-группе и запись.</p></div><div class="card"><span class="chip">3</span><h3 style="margin-top:8px">Собрать</h3><p style="margin:0;font-size:14px">Платформа на российском сервере, доступы, оплата.</p></div><div class="card"><span class="chip">4</span><h3 style="margin-top:8px">Запустить</h3><p style="margin:0;font-size:14px">Куратор, агент-сторож, первый поток и замеры.</p></div></div>
+  <div class="note" style="margin-top:16px"><b>О данных.</b> В платформе будут ответы о состоянии человека. Это может относиться к сведениям о здоровье. Сервер нужен в России, согласия и политику проверяет юрист до запуска.</div>`;
+}
+
+/* ---------- события ---------- */
+document.addEventListener('click',e=>{
+  const nd=e.target.closest('.node');
+  if(nd&&nd.dataset.id){openDrawer(nd.dataset.id);return}
+  const t=e.target.closest('[data-act]');
+  if(!t)return;
+  const a=t.dataset.act;
+  if(a==='closedrawer'){$('#drawer').classList.remove('open');$$('.node').forEach(n=>n.classList.remove('sel'))}
+  else if(a==='zoom')zoomAt(+t.dataset.d>0?1.2:1/1.2);
+  else if(a==='fit')fit();
+  else if(a==='cell'){const k=t.dataset.k;const [i,j]=k.split('-').map(Number);const cur=S.access[k]===undefined?ROWS[i][1][j]:S.access[k];S.access[k]=cur?0:1;save();t.setAttribute('aria-pressed',!!S.access[k]);t.textContent=S.access[k]?'✓':'—'}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=$('#drawer');if(d)d.classList.remove('open')}});
+window.addEventListener('hashchange',()=>render());
+window.addEventListener('resize',()=>{if($('#bw'))fit()});
+render();
+})();
+</script>
+</body>
+</html>
